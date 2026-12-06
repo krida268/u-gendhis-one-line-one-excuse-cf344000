@@ -1,5 +1,9 @@
-import { mkdirSync as ensureDirDelay, writeFileSync as writeEntryDelay } from "node:fs";
-const excuseLineDelay = "Our biggest game is delayed because a speedrunner beat its 60-hour campaign in 11 minutes on camera, so we are adding the other 59 hours and 49 minutes.";
-const outputDirDelay = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-ensureDirDelay(outputDirDelay, { recursive: true });
-writeEntryDelay(`${outputDirDelay}/entry.txt`, excuseLineDelay);
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const excuseLine =
+  "Our biggest game is delayed again: our 'Coming Soon' page has 2.4 million followers, a merch line, and a union, and it refuses to be replaced.";
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), excuseLine);
